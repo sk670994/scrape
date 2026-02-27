@@ -1,63 +1,80 @@
-require("dotenv").config({ path: "./.env" });
+const { chromium } = require("playwright");
+const fs = require("fs");
+const { spawnSync } = require("child_process");
 
-const axios = require("axios");
-const cheerio = require("cheerio");
-const OpenAI = require("openai");
+const OLLAMA_PATH = "C:\\Users\\sk670\\AppData\\Local\\Programs\\Ollama\\ollama.exe";
+const MODEL_NAME = "gpt-oss:120b-cloud";
 
-// Initialize Grok client (OpenAI-compatible)
-const client = new OpenAI({
-  apiKey: process.env.GROK_API_KEY,
-  baseURL: "https://api.x.ai/v1",
-});
+async function scrapeBooks() {
+  console.log("🚀 Starting scraper...");
 
-async function scrapeAndAnalyze() {
+  let browser;
   try {
-    console.log("Scraping website...");
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
 
-    // 1️⃣ Scrape Website
-    const url = "https://quotes.toscrape.com/";
-    const response = await axios.get(url);
+    const baseUrl = "https://books.toscrape.com/catalogue/category/books/travel_2/";
+    let books = [];
+    let pageNumber = 1;
+    let hasNextPage = true;
 
-    const $ = cheerio.load(response.data);
+    while (hasNextPage) {
+      const pageUrl = pageNumber === 1
+        ? `${baseUrl}index.html`
+        : `${baseUrl}page-${pageNumber}.html`;
+      console.log(`📄 Loading Page ${pageNumber}: ${pageUrl}`);
+      await page.goto(pageUrl, { waitUntil: "domcontentloaded" });
 
-    let quotes = [];
+      const pageBooks = await page.$$eval(".product_pod", (els) =>
+        els.map(el => {
+          const title = el.querySelector("h3 a")?.getAttribute("title");
+          const price = el.querySelector(".price_color")?.innerText;
+          const ratingClass = el.querySelector(".star-rating")?.classList[1];
+          const availability = el.querySelector(".availability")?.innerText.trim();
+          return { title, price, rating: ratingClass, availability };
+        })
+      );
 
-    $(".quote").each((i, el) => {
-      const text = $(el).find(".text").text();
-      quotes.push(text);
-    });
+      books = books.concat(pageBooks);
+      console.log(`✅ Extracted ${pageBooks.length} books.`);
+      hasNextPage = (await page.$(".next")) !== null;
+      pageNumber++;
+    }
 
-    console.log("Scraped Quotes:");
-    console.log(quotes);
+    fs.writeFileSync("books.json", JSON.stringify(books, null, 2));
+    console.log(`📁 Scraped ${books.length} books. Data saved to books.json`);
 
-    // 2️⃣ Create Prompt
+    console.log("Sending data to Ollama for enrichment...");
+
     const prompt = `
-Categorize the following quotes into themes:
-Motivation, Life, Love, Success.
-Do not include explanation
-and in the end of each quote add the theme in small card design
+You are a book assistant.
+Summarize each book in 1 line including title, price, rating, availability
+and also tell me about the recipe of masala dosa  
+.
 
-Quotes:
-${quotes.join("\n")}
+Books JSON:
+${JSON.stringify(books, null, 2)}
 `;
 
-    console.log("Sending data to Grok...");
-
-    // 3️⃣ Send to Grok
-    const aiResponse = await client.chat.completions.create({
-    
-      messages: [
-        { role: "user", content: prompt }
-      ],
+    const result = spawnSync(OLLAMA_PATH, ["run", MODEL_NAME], {
+      input: prompt,
+      encoding: "utf-8",
+      maxBuffer: 1024 * 1024 * 5
     });
 
-    console.log("\nAI Response:");
-    console.log(aiResponse.choices[0].message.content);
+    if (result.error) throw result.error;
 
-  } catch (error) {
-    console.error("Error:");
-    console.error(error.response?.data || error.message);
+    console.log("✅ Ollama Response:\n", result.stdout);
+
+    fs.writeFileSync("books_enriched.json", JSON.stringify({ books, ollamaResponse: result.stdout }, null, 2));
+    console.log("📁 Enriched data saved to books_enriched.json");
+
+  } catch (err) {
+    console.error("❌ Error:", err.message);
+  } finally {
+    if (browser) await browser.close();
+    console.log("🔒 Browser closed.");
   }
 }
 
-scrapeAndAnalyze();
+scrapeBooks();

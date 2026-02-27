@@ -1,0 +1,71 @@
+{
+  "books": [
+    {
+      "title": "It's Only the Himalayas",
+      "price": "£45.17",
+      "rating": "Two",
+      "availability": "In stock"
+    },
+    {
+      "title": "Full Moon over Noah’s Ark: An Odyssey to Mount Ararat and Beyond",
+      "price": "£49.43",
+      "rating": "Four",
+      "availability": "In stock"
+    },
+    {
+      "title": "See America: A Celebration of Our National Parks & Treasured Sites",
+      "price": "£48.87",
+      "rating": "Three",
+      "availability": "In stock"
+    },
+    {
+      "title": "Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel",
+      "price": "£36.94",
+      "rating": "Two",
+      "availability": "In stock"
+    },
+    {
+      "title": "Under the Tuscan Sun",
+      "price": "£37.33",
+      "rating": "Three",
+      "availability": "In stock"
+    },
+    {
+      "title": "A Summer In Europe",
+      "price": "£44.34",
+      "rating": "Two",
+      "availability": "In stock"
+    },
+    {
+      "title": "The Great Railway Bazaar",
+      "price": "£30.54",
+      "rating": "One",
+      "availability": "In stock"
+    },
+    {
+      "title": "A Year in Provence (Provence #1)",
+      "price": "£56.88",
+      "rating": "Four",
+      "availability": "In stock"
+    },
+    {
+      "title": "The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)",
+      "price": "£23.21",
+      "rating": "One",
+      "availability": "In stock"
+    },
+    {
+      "title": "Neither Here nor There: Travels in Europe",
+      "price": "£38.95",
+      "rating": "Three",
+      "availability": "In stock"
+    },
+    {
+      "title": "1,000 Places to See Before You Die",
+      "price": "£26.08",
+      "rating": "Five",
+      "availability": "In stock"
+    }
+  ],
+  "ollamaResponse": "Thinking...\nWe need to summarize each book in one line including title, price, rating, availability. Also provide a masala dosa recipe. So output list of lines for each book. Probably bullet points. Then recipe. Ensure concise. Provide rating as given (words). Provide format like: \"Title – Price – Rating – Availability\". Then recipe steps. Let's produce.\n...done thinking.\n\n**Book summaries (one‑liner each)**  \n\n- *It's Only the Himalayas* – £45.17 – Rating: Two – In stock  \n- *Full Moon over Noah’s Ark: An Odyssey to Mount Ararat and Beyond* – £49.43 – Rating: Four – In stock  \n- *See America: A Celebration of Our National Parks & Treasured Sites* – £48.87 – Rating: Three – In stock  \n- *Vagabonding: An Uncommon Guide to the Art of Long‑Term World Travel* – £36.94 – Rating: Two – In stock  \n- *Under the Tuscan Sun* – £37.33 – Rating: Three – In stock  \n- *A Summer In Europe* – £44.34 – Rating: Two – In stock  \n- *The Great Railway Bazaar* – £30.54 – Rating: One – In stock  \n- *A Year in Provence (Provence #1)* – £56.88 – Rating: Four – In stock  \n- *The Road to Little Dribbling: Adventures of an American in Britain (Notes From a Small Island #2)* – £23.21 – Rating: One – In stock  \n- *Neither Here nor There: Travels in Europe* – £38.95 – Rating: Three – In stock  \n- *1,000 Places to See Before You Die* – £26.08 – Rating: Five – In stock  \n\n---\n\n## Masala Dosa Recipe (South Indian Classic)\n\n### Ingredients  \n\n**For the batter**  \n- 1 cup raw rice (or a mix of parboiled + raw)  \n- ½ cup urad dal (split black gram)  \n- ¼ tsp fenugreek seeds (optional, for crispness)  \n- Water (for soaking & grinding)  \n- Salt, to taste  \n\n**For the potato filling (masala)**  \n- 4 medium potatoes, boiled & mashed  \n- 1 large onion, thinly sliced  \n- 1–2 green chilies, slit  \n- 1 tsp mustard seeds  \n- 1 tsp cumin seeds  \n- 1 tsp urad dal (optional)  \n- 1 tsp chana dal (optional)  \n- 1‑2 sprigs curry leaves  \n- ½ tsp turmeric powder  \n- 1‑2 tbsp oil or ghee  \n- Salt, to taste  \n- Fresh coriander, chopped (for garnish)  \n- Juice of half a lemon (optional)  \n\n### Method  \n\n1. **Prepare the batter**  \n   - Rinse rice, urad dal, and fenugreek seeds. Soak rice and dal **separately** for 4–6 hrs (or overnight).  \n   - Drain and grind the dal to a smooth, slightly frothy batter adding just enough water (≈½ cup). Transfer to a large bowl.  \n   - Grind the rice to a slightly coarse batter (a few small grains should remain) with water; combine with the dal batter.  \n   - Mix thoroughly, add salt, and let ferment in a warm place for **8–12 hours** (it should rise and show tiny bubbles).  \n\n2. **Make the potato masala**  \n   - Heat oil/ghee in a pan; add mustard seeds, let them pop. Add cumin, urad & chana dal, and curry leaves; sauté a minute.  \n   - Add onions and green chilies; fry until onions are translucent.  \n   - Sprinkle turmeric, add mashed potatoes, salt, and stir everything together. Cook 2‑3 mins, finish with a dash of lemon juice and coriander. Set aside.\n\n3. **Cook the dosa**  \n   - Stir the fermented batter gently; it should be pourable, like a thin pancake batter. If too thick, add a splash of water.  \n   - Heat a non‑stick or cast‑iron griddle (tawa) over medium‑high heat; lightly coat with oil and wipe off excess.  \n   - Pour a ladleful of batter in the center and, with a circular motion, spread it outward to a thin 8‑10 inch circle. Drizzle a few drops of oil around the edges.  \n   - Cook 2‑3 mins until the edges turn golden and the surface is mostly dry. No need to flip (traditional masala dosa is served crisp on one side).  \n\n4. **Assemble**  \n   - Place a generous spoonful of potato masala on the right side of the dosa, fold the dosa over (or roll it), and serve immediately.  \n\n### Serving suggestions  \n\n- **Coconut chutney** (ground coconut, green chilies, roasted chana dal, temper with mustard seeds).  \n- **Tomato‑onion chutney** or **sambar** (lentil‑based vegetable stew).  \n\nEnjoy your crispy, flavorful masala dosa!\n\n"
+}
